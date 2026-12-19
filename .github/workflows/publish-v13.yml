@@ -9,29 +9,16 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Publish with diagnostics
+      - name: Download and publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          exec > >(tee runlog.txt) 2>&1
-          set -x
-          curl -sS -D headers.txt -o NeonLines_v1.3.apk "https://aka.doubaocdn.com/s/ZJ7INcxURQ" || echo "curl_exit=$?"
-          ls -la NeonLines_v1.3.apk || true
-          head -15 headers.txt || true
-          sha256sum NeonLines_v1.3.apk || true
-          gh release create v1.3 NeonLines_v1.3.apk \
+          set -e
+          curl -fL --retry 3 -o NeonLines_v1.3.apk "https://aka.doubaocdn.com/s/ZJ7INcxURQ"
+          ls -la NeonLines_v1.3.apk
+          sha256sum NeonLines_v1.3.apk
+          gh release create v1.3 NeonLines_v1.3.apk -R Morefux/neon-lines \
             --title "Neon Lines v1.3（优化版 APK）" \
             --notes "更新：渲染性能优化（不透明画布/渐变缓存/空闲停绘）、暂停保留判定线画面、APK 沉浸全屏、禁滚动回弹、消除白闪、纯离线；保留图标、开屏动画、手势屏蔽；最低安卓7。" \
-            --latest || echo "gh_exit=$?"
-          echo "---done---"
-      - name: Commit log
-        if: always()
-        run: |
-          git config --global user.email "actions@github.com"
-          git config --global user.name "github-actions"
-          git clone https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/Morefux/neon-lines.git repo
-          cd repo
-          cp ../runlog.txt runlog.txt
-          git add runlog.txt
-          git commit -m "chore: 发布诊断日志" || true
-          git push || true
+            --latest
+          gh release view v1.3 -R Morefux/neon-lines
