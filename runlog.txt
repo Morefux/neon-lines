@@ -1,0 +1,28 @@
++ curl -sS -D headers.txt -o NeonLines_v1.3.apk https://aka.doubaocdn.com/s/ZJ7INcxURQ
++ ls -la NeonLines_v1.3.apk
+-rw-r--r-- 1 runner runner 2 Dec 19 08:21 NeonLines_v1.3.apk
++ head -15 headers.txt
+HTTP/2 302 
+server: Tengine
+content-type: application/json
+content-length: 2
+location: https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/6d96c4a8b56843cc86a4bc4c49771ce3.apk?lk3s=8e244e95&rcl=2026121916170479C27C1B7C7B09829C13&rrcfp=cb23d0ed&x-expires=1798273075&x-signature=22Cel3JbwuaZVG2glOlZ9u2eBKI%3D
+date: Sat, 19 Dec 2026 08:21:05 GMT
+cache-control: public, max-age=604800
+x-tt-logid: 20261219162105D44159ABF32B429DF867
+server-timing: inner; dur=14,tt_agw; dur=5
+strict-transport-security: max-age=31536000; includeSubDomains
+x-tt-trace-host: 015af13a11217d9defe0cb33f23ff0ac137f8512267c4358d66f94b9ed0d2ce85d08eb2d15889d5f7a0624e6a4427eab04be0574fec10ff90167fc56e8634d3bd31bad8d59d6aaf88634c39cb18a43e97624d5988aac883b85062109ff601d9675
+x-tt-trace-tag: id=03;cdn-cache=miss;type=dyn
+x-tt-trace-id: 00-261219162105D44159ABF32B429DF867-593775061182CEAD-00
+x-tt-timestamp: 1797668465.025
+via: ens-cache24.l2eo166-17[110,0], ens-cache12.l2us3[310,0], ens-cache21.us37[728,0]
++ sha256sum NeonLines_v1.3.apk
+44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a  NeonLines_v1.3.apk
++ gh release create v1.3 NeonLines_v1.3.apk --title 'Neon Lines v1.3（优化版 APK）' --notes '更新：渲染性能优化（不透明画布/渐变缓存/空闲停绘）、暂停保留判定线画面、APK 沉浸全屏、禁滚动回弹、消除白闪、纯离线；保留图标、开屏动画、手势屏蔽；最低安卓7。' --latest
+failed to run git: fatal: not a git repository (or any of the parent directories): .git
+
++ echo gh_exit=1
+gh_exit=1
++ echo ---done---
+---done---
