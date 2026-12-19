@@ -1,0 +1,23 @@
+name: publish-v13
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v13.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -fL -o NeonLines_v1.3.apk "https://aka.doubaocdn.com/s/ZJ7INcxURQ"
+      - name: Verify APK
+        run: ls -la NeonLines_v1.3.apk && sha256sum NeonLines_v1.3.apk
+      - name: Create release and upload asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.3 NeonLines_v1.3.apk \
+            --title "Neon Lines v1.3（优化版 APK）" \
+            --notes "更新：渲染性能优化（不透明画布/渐变缓存/空闲停绘）、暂停保留判定线画面、APK 沉浸全屏、禁滚动回弹、消除白闪、纯离线；保留图标、开屏动画、手势屏蔽；最低安卓7。" \
+            --latest
